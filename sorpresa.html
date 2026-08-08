@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capítulo Secreto - Regalo Joana</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="page-sorpresa">
+
+    <div class="pennants">
+        <div class="pennant p1"></div><div class="pennant p2"></div><div class="pennant p3"></div>
+        <div class="pennant p1"></div><div class="pennant p2"></div><div class="pennant p3"></div>
+        <div class="pennant p1"></div><div class="pennant p2"></div><div class="pennant p3"></div>
+        <div class="pennant p1"></div><div class="pennant p2"></div><div class="pennant p3"></div>
+    </div>
+
+    <!-- Audio Local Oculto (Se pausará automáticamente por JS) -->
+    <audio id="bg-music" loop>
+        <source src="fccancion.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="music-toggle-btn" class="floating-music-btn hidden" title="Pausar/Reproducir Música">
+        <i class="fa-solid fa-play"></i>
+    </button>
+
+    <canvas id="vfx-canvas"></canvas>
+    <canvas id="confetti-canvas"></canvas>
+
+    <section class="section-container" style="padding-top: 3rem;">
+        
+        <div class="mb-4 text-center">
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Volver al Inicio</a>
+        </div>
+        
+        <div id="secret-locked" class="glass-card text-center locked-view hidden">
+            <i class="fa-solid fa-lock lock-icon ruby-text"></i>
+            <h2 class="ruby-text">Capítulo Secreto Bloqueado 🔒</h2>
+            <p class="mt-4" style="font-size:1.2rem;">Sé paciente... Algo muy especial se está preparando para vos 🤫</p>
+            <div class="countdown-timer mt-6" id="countdown-secret"></div>
+        </div>
+
+        <div id="secret-unlocked" class="unlocked-view hidden">
+            <div class="anniv-header text-center mb-6 glass-card">
+                <h1 class="ruby-text"><span class="gold-text highlight-number">7</span> Años Construyendo Nuestra Historia ❤️</h1>
+                <p>Una historia que es mi parte favorita de la vida.</p>
+            </div>
+
+            <!-- Línea de Tiempo -->
+            <div class="glass-card timeline-container mt-6">
+                <h2 class="gold-text text-center mb-4">Nuestra Historia</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-date gold-text">16 Agosto 2019</span>
+                            <img src="images/historia1.jpg" alt="Historia" onerror="this.src='https://via.placeholder.com/400x250/1A0508/E63946?text=Foto+Historia+1'">
+                            <h3>Donde todo comenzó</h3>
+                            <p>El día que decidimos caminar de la mano. El inicio de la mejor aventura.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-date gold-text">Creciendo Juntos</span>
+                            <img src="images/historia2.jpg" alt="Historia" onerror="this.src='https://via.placeholder.com/400x250/1A0508/E63946?text=Foto+Historia+2'">
+                            <h3>Nuestro Camino</h3>
+                            <p>Superando obstáculos, riendo a carcajadas y construyendo cimientos inquebrantables.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <span class="timeline-date gold-text">Hoy</span>
+                            <img src="images/historia3.jpg" alt="Historia" onerror="this.src='https://via.placeholder.com/400x250/1A0508/E63946?text=Foto+Historia+3'">
+                            <h3>Más fuertes que nunca</h3>
+                            <p>7 años y te sigo eligiendo todos los días de mi vida.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card mt-6 letter-box">
+                <h2 class="ruby-text text-center mb-4">Para Ti</h2>
+                <p>Mi amor,</p>
+                <p>22 años de vida tuya, 7 años compartidos. Ha sido un honor inmenso verte crecer, madurar y convertirte en la persona increíble que eres hoy.</p>
+                <p>Quiero seguir acompañándote en cada paso, celebrando tus logros como si fueran míos y siendo tu refugio en los días grises.</p>
+                <p>Feliz cumpleaños y feliz aniversario. Eres y siempre serás mi mejor decisión.</p>
+                <p class="signature text-right gold-text mt-4">Con todo mi amor.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center mt-6 p-4">
+        <p class="gold-text">Hecho con ❤️ para Joana. 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

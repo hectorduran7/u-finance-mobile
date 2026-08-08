@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloopers - Regalo Joana</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="page-bloopers">
+
+    <!-- Decoración Superior Festiva -->
+    <div class="pennants">
+        <div class="pennant p1"></div><div class="pennant p2"></div><div class="pennant p3"></div>
+        <div class="pennant p1"></div><div class="pennant p2"></div><div class="pennant p3"></div>
+        <div class="pennant p1"></div><div class="pennant p2"></div><div class="pennant p3"></div>
+        <div class="pennant p1"></div><div class="pennant p2"></div><div class="pennant p3"></div>
+    </div>
+
+    <!-- Enlace volver -->
+    <div style="max-width: 1000px; margin: 0 auto; padding-top: 1rem;">
+        <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Volver al Inicio</a>
+    </div>
+
+    <section class="section-container mt-4">
+        <div class="glass-card text-center">
+            <h2 class="gold-text mb-4">Detrás de Escenas (Los Bloopers de la Web) 🛠️</h2>
+            <div id="flork-carousel" style="display:flex; flex-direction:column; align-items:center;">
+                <img id="blooper-img" src="images/flork1.svg" alt="Flork Meme" style="height:150px; margin-bottom:1rem; filter: drop-shadow(0 0 10px rgba(255,255,255,0.4)); transition: opacity 0.3s;" onerror="this.src='https://via.placeholder.com/150x150/1A0508/D4AF37?text=Flork'">
+                <p id="blooper-text" class="mb-4" style="font-size:1.15rem; font-style:italic; transition: opacity 0.3s; min-height:80px; display:flex; align-items:center;">"Yo peleando con Chrome a las 3 AM para que la canción sonara sola al entrar a la página."</p>
+                <div class="carousel-controls" style="display:flex; gap:15px;">
+                    <button class="action-btn mt-2" onclick="prevBlooper()">⬅️ Anterior</button>
+                    <button class="action-btn mt-2" onclick="nextBlooper()">Siguiente Blooper ➡️</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Audio Local Oculto -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="fccancion.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="audio-controls-widget" class="floating-audio-panel">
+        <button id="music-toggle-btn" class="audio-btn" title="Pausar/Reproducir">
+            <i class="fa-solid fa-play" id="play-icon"></i>
+        </button>
+        <button id="vol-down-btn" class="audio-btn" title="Bajar Volumen">
+            <i class="fa-solid fa-volume-low"></i>
+        </button>
+        <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.7">
+        <button id="vol-up-btn" class="audio-btn" title="Subir Volumen">
+            <i class="fa-solid fa-volume-high"></i>
+        </button>
+    </div>
+    <canvas id="vfx-canvas"></canvas>
+    <canvas id="confetti-canvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>

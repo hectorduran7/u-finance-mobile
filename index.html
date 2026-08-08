@@ -2,334 +2,169 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>U-Finance | Mobile</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0f172a; /* Deep Slate */
-            color: #ffffff;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .emerald-gradient { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
-        .card-dark { background-color: #1e293b; border: 1px solid #334155; }
-        .fab-button {
-            position: fixed; bottom: 2rem; right: 2rem;
-            box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.4);
-        }
-        input, select {
-            background-color: #0f172a !important;
-            border: 1px solid #334155 !important;
-            color: white !important;
-        }
-        .progress-bar { height: 8px; border-radius: 4px; background-color: #334155; overflow: hidden; }
-        .progress-fill { height: 100%; background-color: #10b981; transition: width 0.3s ease; }
-        
-        /* Animación suave para el acordeón */
-        .details-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease-out;
-        }
-        .details-content.open {
-            max-height: 500px;
-            overflow-y: auto;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños Joana</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
-<body class="p-4 pb-24">
+<body id="page-index">
 
-    <!-- HEADER -->
-    <header class="mb-8 flex justify-between items-start">
-        <div>
-            <p class="text-emerald-400 font-bold tracking-widest text-xs uppercase">Institutional Wealth</p>
-            <h1 class="text-2xl font-bold">U-FINANCE | <span class="text-emerald-400">MOBILE</span></h1>
-        </div>
-        <button onclick="resetMonth()" class="text-xs font-bold text-red-400 bg-red-400/10 px-3 py-1.5 rounded-lg border border-red-400/20 active:bg-red-400/20">
-            Reiniciar Mes
+    <!-- Decoración Superior Festiva -->
+    <div class="pennants">
+        <div class="pennant p1"></div><div class="pennant p2"></div><div class="pennant p3"></div>
+        <div class="pennant p1"></div><div class="pennant p2"></div><div class="pennant p3"></div>
+        <div class="pennant p1"></div><div class="pennant p2"></div><div class="pennant p3"></div>
+        <div class="pennant p1"></div><div class="pennant p2"></div><div class="pennant p3"></div>
+    </div>
+
+    <!-- Audio Local Oculto -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="fccancion.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="audio-controls-widget" class="floating-audio-panel">
+        <button id="music-toggle-btn" class="audio-btn" title="Pausar/Reproducir">
+            <i class="fa-solid fa-play" id="play-icon"></i>
         </button>
-    </header>
+        <button id="vol-down-btn" class="audio-btn" title="Bajar Volumen">
+            <i class="fa-solid fa-volume-low"></i>
+        </button>
+        <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.7">
+        <button id="vol-up-btn" class="audio-btn" title="Subir Volumen">
+            <i class="fa-solid fa-volume-high"></i>
+        </button>
+    </div>
 
-    <!-- DASHBOARD CARDS -->
-    <div class="grid grid-cols-2 gap-4 mb-8">
-        <div class="card-dark p-4 rounded-xl">
-            <p class="text-slate-400 text-xs mb-1">Ingresos Reales</p>
-            <p id="total-income" class="text-xl font-bold text-emerald-400">$0.00</p>
-        </div>
-        <div class="card-dark p-4 rounded-xl">
-            <p class="text-slate-400 text-xs mb-1">Egresos Reales</p>
-            <p id="total-expenses" class="text-xl font-bold text-red-400">$0.00</p>
-        </div>
-        <div class="card-dark p-4 rounded-xl col-span-2 flex justify-between items-center">
-            <div>
-                <p class="text-slate-400 text-xs mb-1">Flujo Neto / Capacidad Inversión</p>
-                <p id="net-flow" class="text-2xl font-bold">$0.00</p>
-            </div>
-            <div id="health-indicator" class="w-3 h-3 rounded-full bg-emerald-500"></div>
+    <!-- ================= PANTALLA DE BIENVENIDA ================= -->
+    <div id="welcome-screen">
+        <div class="welcome-content glass-card text-center">
+            <h1 class="gold-text mb-4 font-heading">¡Tengo una sorpresa para ti!</h1>
+            <p class="mb-6">Asegúrate de tener el volumen encendido 🔊</p>
+            <button class="action-btn" id="enter-btn" style="font-size: 1.3rem; padding: 15px 40px;">Entrar a tu regalo 🎁</button>
         </div>
     </div>
 
-    <!-- SECCIONES DE PRESUPUESTO -->
-    <section id="budget-sections" class="space-y-4 mb-6">
-        <!-- Generado dinámicamente por JavaScript -->
+    <div id="css-effects" class="hidden">
+        <div class="balloon b1"></div><div class="balloon b2"></div><div class="balloon b3"></div>
+        <div class="balloon b4"></div><div class="balloon b5"></div><div class="balloon b6"></div>
+        <div class="star s1"></div><div class="star s2"></div><div class="star s3"></div>
+        <div class="star s4"></div><div class="star s5"></div><div class="star s6"></div><div class="star s7"></div>
+    </div>
+
+    <canvas id="vfx-canvas"></canvas>
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- ================= FIESTA DE CUMPLEAÑOS ================= -->
+    <section class="section-container" id="birthday-section">
+        <div class="glass-card hero-section text-center">
+            <h1>¡Feliz Cumpleaños <span class="gold-text highlight-number">#22</span>, Joana! 🎉</h1>
+            <p class="hero-msg mt-4">
+                Hoy celebramos tu luz, tu alegría y lo increíble que eres.
+            </p>
+
+            <div class="cake-container mt-6" onclick="blowCandles()" title="¡Toca las velas para apagarlas!">
+                <div class="cake">
+                    <div class="plate"></div>
+                    <div class="layer layer-bottom"></div>
+                    <div class="layer layer-middle"></div>
+                    <div class="layer layer-top"></div>
+                    <div class="icing"></div>
+                    <div class="candle-container">
+                        <div class="candle"><div class="flame" id="flame1"></div><div class="smoke hidden" id="smoke1"></div></div>
+                        <div class="candle"><div class="flame" id="flame2"></div><div class="smoke hidden" id="smoke2"></div></div>
+                    </div>
+                    <div class="age-number">22</div>
+                </div>
+                <p class="mt-4 click-hint text-center"><i class="fa-solid fa-wind"></i> Toca las velas para apagarlas 🎂</p>
+            </div>
+        </div>
     </section>
 
-    <!-- BOTÓN AÑADIR CATEGORÍA -->
-    <button onclick="addCategory()" class="w-full card-dark py-3 rounded-xl text-slate-300 font-bold text-sm border-dashed border-2 flex items-center justify-center gap-2 active:bg-slate-800 transition-colors">
-        <span class="text-emerald-400 text-lg">+</span> Crear Nueva Categoría
-    </button>
+    <!-- ================= MINIJUEGO ARCADE ================= -->
+    <section class="section-container mt-6">
+        <div class="glass-card">
+            <h2 class="gold-text text-center mb-4">Minijuego: Atrapa lo que te gusta</h2>
+            
+            <div class="text-center mb-4">
+                <button class="action-btn" onclick="startArcadeGame()">▶️ Iniciar Juego</button>
+            </div>
 
-    <!-- FLOATING ACTION BUTTON (Para registrar operaciones) -->
-    <button onclick="toggleModal()" class="fab-button emerald-gradient w-14 h-14 rounded-full flex items-center justify-center text-white text-3xl z-40 transition-transform active:scale-95">
-        +
-    </button>
-
-    <!-- MODAL REGISTRO -->
-    <div id="modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center z-50 p-6">
-        <div class="card-dark w-full max-w-md rounded-2xl p-6 shadow-2xl">
-            <h2 class="text-xl font-bold mb-6">Nuevo Movimiento</h2>
-            <div class="space-y-4">
-                <div>
-                    <label class="block text-xs text-slate-400 mb-1">Macro-Categoría</label>
-                    <select id="form-macro" class="w-full p-3 rounded-lg outline-none focus:border-emerald-500"></select>
-                </div>
-                <div>
-                    <label class="block text-xs text-slate-400 mb-1">Concepto (Sub-sección)</label>
-                    <input id="form-concept" type="text" placeholder="Ej: BTC, Supermercado, Honorarios" class="w-full p-3 rounded-lg outline-none uppercase">
-                </div>
-                <div>
-                    <label class="block text-xs text-slate-400 mb-1">Monto ($)</label>
-                    <input id="form-amount" type="number" placeholder="0.00" class="w-full p-3 rounded-lg outline-none">
-                </div>
-                <div class="flex gap-3 pt-4">
-                    <button onclick="toggleModal()" class="flex-1 p-3 text-slate-400 font-bold active:bg-slate-800 rounded-lg">Cancelar</button>
-                    <button onclick="saveMovement()" class="flex-1 p-3 emerald-gradient rounded-lg font-bold active:opacity-80">Guardar</button>
-                </div>
+            <div id="arcade-area" style="display:none; position:relative; width:100%; height:350px; border:2px solid var(--gold-accent); border-radius:10px; overflow:hidden; background:rgba(0,0,0,0.3); touch-action: none;">
+                <div id="arcade-score" style="position:absolute; top:10px; left:10px; font-weight:bold; color:var(--gold-accent); z-index:10; font-size:1.2rem; text-shadow:1px 1px 2px #000;">Puntos: 0/220</div>
+                <div id="arcade-basket" style="position:absolute; bottom:10px; left:50%; width:60px; height:40px; transform:translateX(-50%); text-align:center; font-size:2rem; line-height:40px;">🧺</div>
             </div>
         </div>
+    </section>
+
+    <!-- ================= RULETA (6 Secciones) ================= -->
+    <section class="section-container mt-6">
+        <div class="glass-card text-center">
+            <h2 class="gold-text mb-4">Ruleta de la Suerte</h2>
+            <div class="roulette-container" style="position:relative; width:280px; height:280px; margin:0 auto; overflow:hidden;">
+                <!-- Puntero -->
+                <div style="position:absolute; top:5px; left:50%; transform:translateX(-50%); width:0; height:0; border-left:15px solid transparent; border-right:15px solid transparent; border-top:30px solid var(--text-light); z-index:10; filter: drop-shadow(0px 2px 2px rgba(0,0,0,0.5));"></div>
+                <!-- Rueda -->
+                <div id="roulette-wheel" class="wheel">
+                    <div class="wheel-label label-0">Masaje</div>
+                    <div class="wheel-label label-1">Helado</div>
+                    <div class="wheel-label label-2">$100.000</div>
+                    <div class="wheel-label label-3">Comida</div>
+                    <div class="wheel-label label-4">Película</div>
+                    <div class="wheel-label label-5">Ropa</div>
+                </div>
+            </div>
+            <button class="action-btn mt-6" onclick="spinRoulette()">🎲 Girar Ruleta</button>
+            <h3 id="roulette-result" class="mt-4 gold-text">¡Prueba tu suerte!</h3>
+        </div>
+    </section>
+
+    <!-- ================= DE ARGENTINA AL UNIVERSO ================= -->
+    <section class="section-container mt-6">
+        <div class="glass-card text-center" style="position:relative; overflow:hidden;">
+            <h2 class="gold-text mb-4">Zoom Cósmico Épico 🌌</h2>
+            <div id="zoom-container" style="position:relative; width:100%; height:350px; border-radius:10px; overflow:hidden; background:rgba(0,0,0,0.5); border:1px solid var(--glass-border);">
+                <!-- Destello Cinemático / Lens Flare -->
+                <div id="zoom-flash" class="zoom-flash-overlay"></div>
+                <!-- Fondo Estrellas (opacidad 0 inicial) -->
+                <div id="zoom-stars" style="position:absolute; width:100%; height:100%; opacity:0; transition: opacity 3s ease;"></div>
+                
+                <div id="zoom-content" style="position:absolute; width:100%; height:100%; transition: transform 1.2s ease-in, opacity 1s ease; display:flex; align-items:center; justify-content:center; flex-direction:column; z-index:2;">
+                    <!-- El JS inserta el contenido inicial aquí -->
+                </div>
+            </div>
+            <button id="zoom-btn" class="action-btn mt-4" onclick="nextZoomStep()">Viajar por el Universo 🚀</button>
+        </div>
+    </section>
+
+    <!-- ================= DEMOSTRACIÓN MATEMÁTICA ================= -->
+    <section class="section-container mt-6">
+        <div class="glass-card text-center blackboard-card">
+            <h2 class="gold-text mb-4">Demostración Matemática del Amor 📐</h2>
+            <canvas id="math-heart-canvas" width="300" height="300" style="margin:0 auto; display:block; background:rgba(0,0,0,0.5); border:2px solid var(--gold-accent); border-radius:10px; box-shadow: 0 0 15px rgba(212, 175, 55, 0.2); max-width: 100%;"></canvas>
+            <div class="mt-4" style="font-family: 'Courier New', monospace; text-align:left; background:rgba(0,0,0,0.4); padding:1.5rem; border-radius:10px; border:1px dashed #555;">
+                <p style="font-size:1.1rem;"><span class="ruby-text font-weight-bold">Ecuación del Corazón:</span><br> (x² + y² - 1)³ - x²y³ = 0</p>
+                <p class="mt-3" style="font-size:1.1rem;"><span class="ruby-text font-weight-bold">Demostración y Límites:</span><br> lim (t → ∞) Amor(t) = ∞</p>
+                <p class="mt-2" style="font-size:1.1rem;"><span class="ruby-text font-weight-bold">Propiedad:</span> Función estrictamente creciente, sin discontinuidades.</p>
+                <p class="mt-4" style="font-size:1.05rem; font-style:italic; color:#ccc;">"Q.E.D. Queda demostrado que mi amor por vos es infinito."</p>
+            </div>
+            <button class="action-btn mt-4" onclick="drawHeartMath()">Trazar Función ✍️</button>
+        </div>
+    </section>
+
+    <!-- ================= NAVEGACIÓN PRINCIPAL ================= -->
+    <div class="text-center mt-6 mb-6 p-4" style="display:flex; flex-direction:column; gap:1rem; align-items:center;">
+        <a href="bloopers.html" class="action-btn" style="padding: 15px 40px; font-size: 1.25rem; text-decoration: none; width:100%; max-width:300px; background-color: #1A0508; border: 1px solid var(--gold-accent);">
+            🎬 Detrás de Escenas
+        </a>
+        <a href="regalos.html" class="action-btn" style="padding: 15px 40px; font-size: 1.25rem; text-decoration: none; width:100%; max-width:300px;">
+            🎁 Ir a Regalos
+        </a>
+        <a href="sorpresa.html" class="action-btn" style="padding: 15px 40px; font-size: 1.25rem; text-decoration: none; background:rgba(0,0,0,0.6); border:2px solid var(--ruby-accent); width:100%; max-width:300px; color:var(--text-light);">
+            <i class="fa-solid fa-lock"></i> Sección Bloqueada
+        </a>
     </div>
 
-    <!-- SCRIPT DEL MOTOR INSTITUCIONAL -->
-    <script>
-        // ESTADO GLOBAL CON LOCAL STORAGE
-        const defaultCategories = {
-            "INGRESOS": { budget: 0, current: 0 }, // Ingresos no usa límite visual
-            "SERVICIOS": { budget: 1200, current: 0 },
-            "GASTOS": { budget: 800, current: 0 },
-            "AHORRO & INV.": { budget: 1000, current: 0 }
-        };
-
-        let categories = JSON.parse(localStorage.getItem('uf_categories')) || defaultCategories;
-        let movements = JSON.parse(localStorage.getItem('uf_movements')) || [];
-
-        function toggleModal() {
-            document.getElementById('modal').classList.toggle('hidden');
-        }
-
-        function resetMonth() {
-            if (confirm("¿Estás seguro? Esto borrará tus operaciones actuales para empezar un nuevo mes (Tus categorías se mantendrán).")) {
-                movements = [];
-                localStorage.setItem('uf_movements', JSON.stringify(movements));
-                updateUI();
-            }
-        }
-
-        function addCategory() {
-            const name = prompt("Escribe el nombre de tu nueva categoría (Ej: CRIPTO, VIAJES):");
-            if (!name || name.trim() === "") return;
-            
-            const budget = prompt(`¿Cuál es el presupuesto mensual máximo para "${name.toUpperCase()}"? ($)`);
-            if (!budget || isNaN(budget)) {
-                alert("Debes ingresar un número válido.");
-                return;
-            }
-
-            const upperName = name.toUpperCase().trim();
-            categories[upperName] = { budget: parseFloat(budget), current: 0 };
-            
-            localStorage.setItem('uf_categories', JSON.stringify(categories));
-            updateUI();
-        }
-
-        function deleteCategory(catName, event) {
-            event.stopPropagation(); // Evita abrir el acordeón
-            
-            if (catName === "INGRESOS") {
-                alert("Operación denegada: La categoría 'INGRESOS' es estructural y no puede eliminarse.");
-                return;
-            }
-
-            if (confirm(`¿Estás seguro de eliminar la categoría "${catName}"? \n\n¡ATENCIÓN! También se borrarán todos los movimientos registrados dentro de ella.`)) {
-                delete categories[catName];
-                movements = movements.filter(m => m.macro !== catName);
-                
-                localStorage.setItem('uf_categories', JSON.stringify(categories));
-                localStorage.setItem('uf_movements', JSON.stringify(movements));
-                updateUI();
-            }
-        }
-
-        function deleteMovement(id) {
-            if (confirm("¿Eliminar este registro?")) {
-                movements = movements.filter(m => m.id !== id);
-                localStorage.setItem('uf_movements', JSON.stringify(movements));
-                updateUI();
-            }
-        }
-
-        function toggleDetails(categoryId) {
-            const content = document.getElementById(`details-${categoryId}`);
-            const icon = document.getElementById(`icon-${categoryId}`);
-            
-            content.classList.toggle('open');
-            if (content.classList.contains('open')) {
-                icon.style.transform = "rotate(180deg)";
-            } else {
-                icon.style.transform = "rotate(0deg)";
-            }
-        }
-
-        // ACTUALIZACIÓN DEL MOTOR VISUAL
-        function updateUI() {
-            // 1. Reiniciar contadores
-            Object.keys(categories).forEach(k => categories[k].current = 0);
-            
-            let inc = 0, exp = 0;
-
-            // 2. Sumar operaciones
-            movements.forEach(m => {
-                if (categories[m.macro]) {
-                    categories[m.macro].current += parseFloat(m.amount);
-                    if (m.macro === "INGRESOS") inc += parseFloat(m.amount);
-                    else exp += parseFloat(m.amount);
-                }
-            });
-
-            // 3. Actualizar Dashboard
-            document.getElementById('total-income').innerText = `$${inc.toLocaleString()}`;
-            document.getElementById('total-expenses').innerText = `$${exp.toLocaleString()}`;
-            document.getElementById('net-flow').innerText = `$${(inc - exp).toLocaleString()}`;
-            
-            // 4. Renderizar Secciones Dinámicas
-            const container = document.getElementById('budget-sections');
-            container.innerHTML = '';
-            
-            const select = document.getElementById('form-macro');
-            select.innerHTML = '';
-
-            Object.keys(categories).forEach((key) => {
-                const data = categories[key];
-                const isIncome = key === "INGRESOS"; 
-                
-                const pct = data.budget > 0 ? Math.min((data.current / data.budget) * 100, 100) : 0;
-                const barColor = (!isIncome && data.current > data.budget) ? "bg-red-500" : "bg-emerald-500";
-                
-                // Extraer historial de esta categoría
-                const catMovements = movements.filter(m => m.macro === key);
-                let historyHtml = '';
-
-                if (catMovements.length > 0) {
-                    catMovements.forEach(m => {
-                        historyHtml += `
-                            <div class="flex justify-between items-center p-2 mb-1 bg-slate-800/50 rounded border border-slate-700/50">
-                                <span class="text-slate-300 text-sm capitalize">${m.concept}</span>
-                                <div class="flex items-center gap-3">
-                                    <span class="font-bold text-white text-sm">$${m.amount.toLocaleString()}</span>
-                                    <button onclick="deleteMovement(${m.id})" class="text-red-400/80 hover:text-red-400 px-2 text-xs font-bold transition-colors">✕</button>
-                                </div>
-                            </div>
-                        `;
-                    });
-                } else {
-                    historyHtml = `<p class="text-xs text-slate-500 text-center italic py-2">Sin movimientos registrados</p>`;
-                }
-
-                // ID seguro para el DOM
-                const safeId = key.replace(/\s+/g, '-').replace(/[^a-zA-Z0-9-]/g, '');
-
-                // Lógica de UI para Ingresos (Sin límite/borrado) vs Gastos (Con límite/borrado)
-                const deleteCategoryBtn = !isIncome 
-                    ? `<button onclick="deleteCategory('${key}', event)" class="text-slate-500 hover:text-red-400 ml-2 p-1 rounded transition-colors" title="Eliminar Sección">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                       </button>`
-                    : '';
-
-                const budgetTextDisplay = isIncome 
-                    ? `<span class="text-emerald-400 font-bold text-sm">$${data.current.toLocaleString()}</span>`
-                    : `<span class="text-white font-bold">$${data.current.toLocaleString()}</span> / $${data.budget.toLocaleString()}`;
-
-                const progressBarDisplay = isIncome 
-                    ? `<div class="w-full h-1 bg-emerald-500/20 rounded-full mb-3"><div class="h-full bg-emerald-500 rounded-full" style="width: 100%"></div></div>`
-                    : `<div class="progress-bar mb-3"><div class="h-full ${barColor}" style="width: ${pct}%; transition: width 0.3s ease;"></div></div>`;
-
-                // Renderizar Tarjeta
-                const sectionHtml = `
-                    <div class="card-dark rounded-xl overflow-hidden">
-                        <!-- Cabecera Clickable -->
-                        <div class="p-4 cursor-pointer active:bg-slate-800 transition-colors" onclick="toggleDetails('${safeId}')">
-                            <div class="flex justify-between items-end mb-2">
-                                <div class="flex items-center">
-                                    <h3 class="font-bold text-sm text-slate-200">${key}</h3>
-                                    ${deleteCategoryBtn}
-                                </div>
-                                <p class="text-xs text-slate-400">
-                                    ${budgetTextDisplay}
-                                </p>
-                            </div>
-                            ${progressBarDisplay}
-                            <div class="flex justify-center">
-                                <svg id="icon-${safeId}" class="w-4 h-4 text-slate-500 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-                            </div>
-                        </div>
-                        
-                        <!-- Contenido Desplegable (Historial) -->
-                        <div id="details-${safeId}" class="details-content bg-slate-900/50">
-                            <div class="p-3 border-t border-slate-800">
-                                ${historyHtml}
-                            </div>
-                        </div>
-                    </div>
-                `;
-                container.innerHTML += sectionHtml;
-
-                // Actualizar opciones del select del Formulario
-                const opt = document.createElement('option');
-                opt.value = key;
-                opt.innerText = key;
-                select.appendChild(opt);
-            });
-
-            // Guardar estado final
-            localStorage.setItem('uf_movements', JSON.stringify(movements));
-        }
-
-        // FUNCIÓN GUARDAR NUEVO REGISTRO
-        function saveMovement() {
-            const macro = document.getElementById('form-macro').value;
-            const concept = document.getElementById('form-concept').value;
-            const amount = document.getElementById('form-amount').value;
-
-            if (!amount || !concept) return alert("Completa todos los datos.");
-
-            movements.push({ 
-                id: Date.now(), 
-                macro, 
-                concept, 
-                amount: parseFloat(amount) 
-            });
-            
-            updateUI();
-            toggleModal();
-            
-            // Limpiar inputs
-            document.getElementById('form-concept').value = '';
-            document.getElementById('form-amount').value = '';
-        }
-
-        // Cargar motor al iniciar
-        updateUI();
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
