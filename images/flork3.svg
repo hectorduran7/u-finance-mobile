@@ -1,0 +1,13 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <path d="M 60 200 C 60 120, 60 60, 100 60 C 140 60, 140 120, 140 200" fill="#fff" stroke="#000" stroke-width="6" stroke-linecap="round"/>
+  <!-- Eyes dizzy -->
+  <path d="M 85 85 L 95 95 M 95 85 L 85 95" stroke="#000" stroke-width="3"/>
+  <path d="M 105 85 L 115 95 M 115 85 L 105 95" stroke="#000" stroke-width="3"/>
+  <!-- Open mouth -->
+  <ellipse cx="100" cy="110" rx="10" ry="15" fill="none" stroke="#000" stroke-width="4"/>
+  <!-- Folders flying -->
+  <g transform="translate(20, 40) rotate(-20)"><path d="M 0 10 L 10 0 L 20 0 L 25 10 L 40 10 L 40 30 L 0 30 Z" fill="#f4a261" stroke="#000" stroke-width="3"/></g>
+  <g transform="translate(140, 50) rotate(30)"><path d="M 0 10 L 10 0 L 20 0 L 25 10 L 40 10 L 40 30 L 0 30 Z" fill="#e9c46a" stroke="#000" stroke-width="3"/></g>
+  <g transform="translate(30, 140) rotate(-45)"><path d="M 0 10 L 10 0 L 20 0 L 25 10 L 40 10 L 40 30 L 0 30 Z" fill="#2a9d8f" stroke="#000" stroke-width="3"/></g>
+  <g transform="translate(150, 150) rotate(15)"><path d="M 0 10 L 10 0 L 20 0 L 25 10 L 40 10 L 40 30 L 0 30 Z" fill="#e76f51" stroke="#000" stroke-width="3"/></g>
+</svg>

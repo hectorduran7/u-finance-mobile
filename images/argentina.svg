@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 400" width="100%" height="100%">
+  <!-- Glow Filter -->
+  <defs>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="strongGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Stylized Argentina Path (Simplified) -->
+  <path d="M120,20 L140,50 L130,90 L150,130 L140,180 L160,220 L140,280 L120,330 L110,380 L90,370 L100,310 L90,260 L80,210 L90,160 L100,100 L110,40 Z" fill="rgba(78, 168, 222, 0.4)" stroke="#4ea8de" stroke-width="2" filter="url(#glow)" />
+  
+  <!-- Location Pin (Buenos Aires approx) -->
+  <g transform="translate(140, 160)" filter="url(#strongGlow)">
+    <circle cx="0" cy="-15" r="8" fill="#E63946" />
+    <path d="M-8,-15 A8,8 0 0,1 8,-15 C8,-5 0,0 0,5 C0,0 -8,-5 -8,-15 Z" fill="#E63946" />
+    <circle cx="0" cy="-15" r="3" fill="#fff" />
+  </g>
+</svg>

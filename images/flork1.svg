@@ -1,0 +1,16 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Body -->
+  <path d="M 50 200 C 50 120, 60 60, 100 60 C 140 60, 140 120, 140 200" fill="#fff" stroke="#000" stroke-width="6" stroke-linecap="round"/>
+  <!-- Stressed Eyes -->
+  <line x1="85" y1="85" x2="95" y2="90" stroke="#000" stroke-width="3"/>
+  <line x1="115" y1="85" x2="105" y2="90" stroke="#000" stroke-width="3"/>
+  <circle cx="90" cy="95" r="2" fill="#000"/>
+  <circle cx="110" cy="95" r="2" fill="#000"/>
+  <!-- Sweat drop -->
+  <path d="M 130 70 Q 135 75 130 80 Q 125 75 130 70" fill="#00f" opacity="0.6"/>
+  <!-- Arm scratching head -->
+  <path d="M 135 120 C 160 100, 150 70, 120 50" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+  <!-- Laptop -->
+  <rect x="20" y="140" width="80" height="50" rx="5" fill="#ddd" stroke="#000" stroke-width="4"/>
+  <path d="M 10 190 L 110 190 L 100 140 L 20 140 Z" fill="#ccc" stroke="#000" stroke-width="4"/>
+</svg>

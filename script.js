@@ -83,6 +83,18 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }, 1000);
 
+        // Pre-cargar voces para síntesis de voz en español
+        let cachedVoices = [];
+        function loadVoices() {
+            if ('speechSynthesis' in window) {
+                cachedVoices = window.speechSynthesis.getVoices();
+            }
+        }
+        loadVoices();
+        if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+
         // --- Sincronización de Voz Múltiple ---
         let playedMark1 = localStorage.getItem('playedMark1') === 'true';
         let playedMark2 = localStorage.getItem('playedMark2') === 'true';
@@ -112,19 +124,46 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (shouldSpeak) {
-                bgMusic.volume = 0.2;
+                // Pausar música temporalmente para que la voz se escuche con máxima claridad
+                bgMusic.pause();
+
                 if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel(); // Limpiar colas de audio previas
+
                     let utter = new SpeechSynthesisUtterance("¡Joaaaaanaaaa!");
-                    utter.lang = 'es-ES'; 
-                    utter.pitch = 1.3; 
-                    utter.rate = 0.75; 
-                    utter.volume = 1.0;
-                    utter.onend = () => { 
-                        bgMusic.volume = volumeSlider ? volumeSlider.value : 0.7; 
+                    utter.lang = 'es-ES';
+                    utter.pitch = 1.2;
+                    utter.rate = 0.8;
+                    utter.volume = 1.0; // Volumen al máximo de la voz
+
+                    // Buscar explícitamente voz en español
+                    let voices = window.speechSynthesis.getVoices();
+                    if (!voices || voices.length === 0) voices = cachedVoices;
+                    let esVoice = voices.find(v => v.lang && (v.lang.toLowerCase().includes('es') || v.lang.toLowerCase().startsWith('es')));
+                    if (esVoice) utter.voice = esVoice;
+
+                    let resumed = false;
+                    const resumeMusic = () => {
+                        if (resumed) return;
+                        resumed = true;
+                        if (bgMusic.paused) {
+                            bgMusic.play().catch(e => console.log("Error al reanudar música:", e));
+                        }
+                        bgMusic.volume = volumeSlider ? parseFloat(volumeSlider.value) : (parseFloat(localStorage.getItem('audioVolume')) || 0.7);
                     };
+
+                    utter.onend = resumeMusic;
+                    utter.onerror = resumeMusic;
+
+                    // Fallback de seguridad si onend no se dispara en móviles
+                    setTimeout(resumeMusic, 3500);
+
                     window.speechSynthesis.speak(utter);
                 } else {
-                    setTimeout(() => { bgMusic.volume = volumeSlider ? volumeSlider.value : 0.7; }, 2000);
+                    setTimeout(() => {
+                        if (bgMusic.paused) bgMusic.play().catch(()=>{});
+                        bgMusic.volume = volumeSlider ? parseFloat(volumeSlider.value) : 0.7;
+                    }, 2000);
                 }
             }
         });
@@ -431,17 +470,16 @@ function openMpModal() {
         // --- PASO 1: LA BROMA ---
         if (bgMusic) {
             savedBgVolume = bgMusic.volume;
-            // Atenuar o silenciar levemente la música de fondo
-            bgMusic.volume = 0.05;
+            bgMusic.pause(); // Pausar fccancion.mp3 para que se escuche la risa
         }
 
         // Reproducir risa de broma inmediatamente
         if (bromaAudio) {
             bromaAudio.currentTime = 0;
-            bromaAudio.play().catch(err => console.log("Audio play error:", err));
+            bromaAudio.play().catch(err => console.log("Audio broma error:", err));
         }
 
-        // Mostrar Vista 1 (Error de broma)
+        // Mostrar Vista 1 (Error 404 de broma)
         if (prankView) prankView.classList.remove('hidden');
         if (revealView) revealView.classList.add('hidden');
         modal.classList.remove('hidden');
@@ -463,16 +501,19 @@ function revealRealGift() {
 
     prankPlayed = true;
 
-    // Detener la risa si aún sigue sonando
+    // Detener la risa
     if (bromaAudio) {
         bromaAudio.pause();
         bromaAudio.currentTime = 0;
     }
 
-    // Restaurar volumen de la música de fondo
+    // Reanudar música de fondo
     if (bgMusic) {
         const storedVol = parseFloat(localStorage.getItem('audioVolume')) || 0.7;
         bgMusic.volume = savedBgVolume !== null ? savedBgVolume : storedVol;
+        if (bgMusic.paused) {
+            bgMusic.play().catch(e => console.log("Reanudar música error:", e));
+        }
     }
 
     // Cambiar de vista a la revelación real
@@ -497,17 +538,26 @@ function closeMpModal() {
         bromaAudio.currentTime = 0;
     }
 
-    // Restaurar volumen de fondo
+    // Reanudar música de fondo si estaba pausada por la broma
     if (bgMusic) {
         const storedVol = parseFloat(localStorage.getItem('audioVolume')) || 0.7;
         bgMusic.volume = storedVol;
+        if (bgMusic.paused && localStorage.getItem('audioPlaying') === 'true') {
+            bgMusic.play().catch(() => {});
+        }
     }
 }
 window.onclick = function(event) {
     const couponModal = document.getElementById('coupon-modal');
     const mpModal = document.getElementById('mp-modal');
     if (event.target === couponModal) closeModal();
-    if (event.target === mpModal) closeMpModal();
+    if (event.target === mpModal) {
+        if (!prankPlayed) {
+            revealRealGift();
+        } else {
+            closeMpModal();
+        }
+    }
 }
 
 // ==========================================

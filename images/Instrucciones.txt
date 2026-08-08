@@ -1,0 +1,15 @@
+Crea una carpeta llamada "images" en el mismo lugar donde están estos archivos y guarda tus fotos con estos nombres exactos:
+
+--- SECCIÓN CUMPLEAÑOS (Joana) ---
+joana1.jpg
+joana2.jpg
+joana3.jpg
+
+--- SECCIÓN CAPÍTULO SECRETO ---
+historia1.jpg
+historia2.jpg
+historia3.jpg
+futuro1.jpg
+futuro2.jpg
+
+(Si usas imágenes con formato .png, abre el archivo index.html con el Bloc de notas, busca el nombre de la imagen y cámbialo a .png).
